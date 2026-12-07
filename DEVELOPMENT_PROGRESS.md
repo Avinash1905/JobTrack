@@ -8,18 +8,18 @@ Maintainer: Avinash
 - Target Production LOC: 100,000
 - Target Commits: 100
 - Target PRs Created & Merged: 100
-- Current Phase: Phase 7 - AI matching engine, Python NLP service, and analytics
+- Current Phase: Phase 8 - Notifications, background worker, subscription billing, admin console, webhooks, SDK, and import/export
 
 ## Completed Milestones
 
-- [x] Phases 1–5: Core Infra, Auth/RBAC/Audit, Jobs/Kanban, Profiles/Resumes, Interviews/Skills/Roadmaps (PRs #1–#20)
-- [x] Phase 6: Company directory & ratings, Recruiter CRM & outreach, Recruiter candidate pipeline, Campus placement drives/eligibility/mock-tests & Web UI (PRs #21–#23)
+- [x] Phases 1–6: Core Infra, Auth/RBAC/Audit, Jobs/Kanban, Profiles/Resumes, Interviews/Skills/Roadmaps, Company CRM/Recruiter/Placement (PRs #1–#23)
+- [x] Phase 7: Python NLP matching & salary service, TypeScript BM25/ATS matcher, application funnel & career analytics, Frontend SVG dashboards (PRs #24–#26)
 
 ## PR Ledger
 
 | PR # | Branch | Title | Status |
 |---|---|---|---|
-| 1–20 | Phases 1–5 | Core Infra through Interviews & Career Roadmaps | Merged |
-| 21 | `feat/companies-placement-schema` | Add Companies, Recruiter CRM, and Campus Placement Schema and Repositories | Merged |
-| 22 | `feat/companies-placement-services` | Implement Company CRM, Recruiter Pipeline, and Campus Placement Drive APIs | Merged |
-| 23 | `feat/web-companies-placement` | Implement Frontend Company CRM, Recruiter Portal, and Placement Console | In Progress |
+| 1–23 | Phases 1–6 | Core Infra through Recruiter & Campus Placement | Merged |
+| 24 | `feat/python-nlp-matching-service` | Implement Python NLP Resume Matching, BM25 Ranker, and Salary Analytics Service | Merged |
+| 25 | `feat/matching-and-analytics-api` | Implement AI Resume Matching Engine and Career Funnel Analytics APIs | Merged |
+| 26 | `feat/web-matching-analytics` | Implement Frontend ATS Match Analyzer and SVG Analytics Dashboard | In Progress |
