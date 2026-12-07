@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ConflictError, sha256Hex } from '@jobtrack/shared';
+import { ConflictError } from '@jobtrack/shared';
+import { sha256Hex } from '@jobtrack/shared/crypto';
 import type { DatabaseConnection } from './connection.js';
 
 export interface MigrationDefinition {
