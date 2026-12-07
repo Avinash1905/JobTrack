@@ -8,21 +8,18 @@ Maintainer: Avinash
 - Target Production LOC: 100,000
 - Target Commits: 100
 - Target PRs Created & Merged: 100
-- Current Phase: Phase 6 - Company CRM, recruiter suite, and placement cell management
+- Current Phase: Phase 7 - AI matching engine, Python NLP service, and analytics
 
 ## Completed Milestones
 
-- [x] Phase 1: Monorepo, shared core, DB layer, HTTP core, React UI design system (PRs #1–#6)
-- [x] Phase 2: Identity schema, scrypt/JWT/MFA/RBAC/audit, Auth & Security UI (PRs #7–#10)
-- [x] Phase 3: Jobs & applications schema, boolean search, offer comparison, Kanban pipeline, Web UI (PRs #11–#14)
-- [x] Phase 4: Profiles & resumes schema, portfolio service, versioning/diffing, Markdown/JSON/PDF export, Web Studios (PRs #15–#17)
-- [x] Phase 5: Interview scheduling, ICS calendar export, prep bank, STAR stories, mock rubrics, skill gap analyzer, career roadmaps & Web UI (PRs #18–#20)
+- [x] Phases 1–5: Core Infra, Auth/RBAC/Audit, Jobs/Kanban, Profiles/Resumes, Interviews/Skills/Roadmaps (PRs #1–#20)
+- [x] Phase 6: Company directory & ratings, Recruiter CRM & outreach, Recruiter candidate pipeline, Campus placement drives/eligibility/mock-tests & Web UI (PRs #21–#23)
 
 ## PR Ledger
 
 | PR # | Branch | Title | Status |
 |---|---|---|---|
-| 1–17 | Phases 1–4 | Core Infra, Auth/RBAC, Jobs/Kanban, Profiles/Resumes | Merged |
-| 18 | `feat/interviews-skills-schema` | Add Interviews, Prep Question Bank, STAR Stories, Skills, and Roadmaps Schema and Repositories | Merged |
-| 19 | `feat/interviews-skills-services` | Implement Interview Scheduler, ICS Export, STAR Prep, Skill Gap Analyzer, and Roadmaps API | Merged |
-| 20 | `feat/web-interviews-roadmap-studio` | Implement Frontend Interview Prep Studio, STAR Builder, and Career Roadmap Pages | In Progress |
+| 1–20 | Phases 1–5 | Core Infra through Interviews & Career Roadmaps | Merged |
+| 21 | `feat/companies-placement-schema` | Add Companies, Recruiter CRM, and Campus Placement Schema and Repositories | Merged |
+| 22 | `feat/companies-placement-services` | Implement Company CRM, Recruiter Pipeline, and Campus Placement Drive APIs | Merged |
+| 23 | `feat/web-companies-placement` | Implement Frontend Company CRM, Recruiter Portal, and Placement Console | In Progress |
