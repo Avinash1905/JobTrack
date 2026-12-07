@@ -27,6 +27,36 @@ import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { BillingPortalPage } from './pages/billing/BillingPortalPage';
 import { AdminConsolePage } from './pages/admin/AdminConsolePage';
 import { IntegrationsPage } from './pages/integrations/IntegrationsPage';
+import { AdvancedJobDiscoveryPage } from './pages/modules/AdvancedJobDiscoveryPage';
+import { CandidateProfileManagementPage } from './pages/modules/CandidateProfileManagementPage';
+import { ResumeParserStudioPage } from './pages/modules/ResumeParserStudioPage';
+import { ApplicationPipelineBoardPage } from './pages/modules/ApplicationPipelineBoardPage';
+import { InterviewSchedulerPage } from './pages/modules/InterviewSchedulerPage';
+import { RecruiterDashboardConsolePage } from './pages/modules/RecruiterDashboardConsolePage';
+import { CompanyManagementHubPage } from './pages/modules/CompanyManagementHubPage';
+import { CareerRoadmapPlannerPage } from './pages/modules/CareerRoadmapPlannerPage';
+import { SkillsTrackingMatrixPage } from './pages/modules/SkillsTrackingMatrixPage';
+import { SmartJobMatchingPage } from './pages/modules/SmartJobMatchingPage';
+import { ApplicationAnalyticsConsolePage } from './pages/modules/ApplicationAnalyticsConsolePage';
+import { NotificationPreferencesCenterPage } from './pages/modules/NotificationPreferencesCenterPage';
+import { PlacementManagementDeskPage } from './pages/modules/PlacementManagementDeskPage';
+import { JobAlertsManagerPage } from './pages/modules/JobAlertsManagerPage';
+import { ResumeExportStudioPage } from './pages/modules/ResumeExportStudioPage';
+import { SearchFiltersWorkbenchPage } from './pages/modules/SearchFiltersWorkbenchPage';
+import { SavedJobsCollectionPage } from './pages/modules/SavedJobsCollectionPage';
+import { ActivityHistoryTimelinePage } from './pages/modules/ActivityHistoryTimelinePage';
+import { CandidateReportsCenterPage } from './pages/modules/CandidateReportsCenterPage';
+import { AdminGovernanceDashboardPage } from './pages/modules/AdminGovernanceDashboardPage';
+import { RecruiterAnalyticsSuitePage } from './pages/modules/RecruiterAnalyticsSuitePage';
+import { InterviewFeedbackHubPage } from './pages/modules/InterviewFeedbackHubPage';
+import { SalaryInsightsExplorerPage } from './pages/modules/SalaryInsightsExplorerPage';
+import { CsvBulkImportWizardPage } from './pages/modules/CsvBulkImportWizardPage';
+import { ApplicationRemindersPage } from './pages/modules/ApplicationRemindersPage';
+import { UserSettingsWorkspacePage } from './pages/modules/UserSettingsWorkspacePage';
+import { CompanyReviewsBoardPage } from './pages/modules/CompanyReviewsBoardPage';
+import { CareerProgressTrackerPage } from './pages/modules/CareerProgressTrackerPage';
+import { AdvancedReportingStudioPage } from './pages/modules/AdvancedReportingStudioPage';
+import { UnifiedDashboardExperiencePage } from './pages/modules/UnifiedDashboardExperiencePage';
 
 function WorkspaceHome() {
   return (
@@ -138,6 +168,66 @@ function RoutedWorkspace() {
         return <IntegrationsPage />;
       case '/settings':
         return <SecuritySettingsPage />;
+      case '/discovery-v2':
+        return <AdvancedJobDiscoveryPage />;
+      case '/candidate-profiles':
+        return <CandidateProfileManagementPage />;
+      case '/resume-parser':
+        return <ResumeParserStudioPage />;
+      case '/pipeline-board':
+        return <ApplicationPipelineBoardPage />;
+      case '/interview-scheduler':
+        return <InterviewSchedulerPage />;
+      case '/recruiter-console':
+        return <RecruiterDashboardConsolePage />;
+      case '/company-hub':
+        return <CompanyManagementHubPage />;
+      case '/career-roadmap':
+        return <CareerRoadmapPlannerPage />;
+      case '/skills-matrix':
+        return <SkillsTrackingMatrixPage />;
+      case '/smart-matching':
+        return <SmartJobMatchingPage />;
+      case '/analytics-console':
+        return <ApplicationAnalyticsConsolePage />;
+      case '/notification-prefs':
+        return <NotificationPreferencesCenterPage />;
+      case '/placement-desk':
+        return <PlacementManagementDeskPage />;
+      case '/job-alerts':
+        return <JobAlertsManagerPage />;
+      case '/resume-export':
+        return <ResumeExportStudioPage />;
+      case '/search-filters':
+        return <SearchFiltersWorkbenchPage />;
+      case '/saved-jobs':
+        return <SavedJobsCollectionPage />;
+      case '/activity-history':
+        return <ActivityHistoryTimelinePage />;
+      case '/candidate-reports':
+        return <CandidateReportsCenterPage />;
+      case '/admin-governance':
+        return <AdminGovernanceDashboardPage />;
+      case '/recruiter-analytics':
+        return <RecruiterAnalyticsSuitePage />;
+      case '/interview-feedback':
+        return <InterviewFeedbackHubPage />;
+      case '/salary-insights':
+        return <SalaryInsightsExplorerPage />;
+      case '/csv-import':
+        return <CsvBulkImportWizardPage />;
+      case '/app-reminders':
+        return <ApplicationRemindersPage />;
+      case '/user-settings':
+        return <UserSettingsWorkspacePage />;
+      case '/company-reviews':
+        return <CompanyReviewsBoardPage />;
+      case '/career-progress':
+        return <CareerProgressTrackerPage />;
+      case '/advanced-reporting':
+        return <AdvancedReportingStudioPage />;
+      case '/dashboard-v2':
+        return <UnifiedDashboardExperiencePage />;
       default:
         return <WorkspaceHome />;
     }
