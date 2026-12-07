@@ -17,3 +17,4 @@ export function buildHealthSnapshot(): HealthSnapshot {
 }
 
 export * from './db/index.js';
+export * from './http/index.js';
