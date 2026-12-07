@@ -26,6 +26,8 @@ import { IntegrationService } from './integrations/integration.service.js';
 import { createIntegrationsRouter } from './integrations/integration.routes.js';
 import { MentorshipService } from './mentorship/mentorship.service.js';
 import { createMentorshipRouter } from './mentorship/mentorship.routes.js';
+import { FeedConnectorService } from './connectors/connector.service.js';
+import { createConnectorsRouter } from './connectors/connector.routes.js';
 import { InterviewService } from './interviews/interview.service.js';
 import { createInterviewsRouter } from './interviews/interview.routes.js';
 import { JobSearchService } from './jobs/job-search.service.js';
@@ -94,6 +96,7 @@ export function mountAllJobTrackModules(
   const adminService = new AdminService({ db, rbac: rbacService, audit: auditService });
   const integrationService = new IntegrationService({ db, rbac: rbacService, audit: auditService });
   const mentorshipService = new MentorshipService({ db, audit: auditService });
+  const connectorService = new FeedConnectorService({ db, audit: auditService });
 
   apiRouter.use('/auth', createAuthRouter({ db, authService, mfaService, jwtService, rbacService }, registry));
   apiRouter.use('/audit-logs', createAuditRouter({ auditService, rbacService, authenticate }, registry));
@@ -112,4 +115,5 @@ export function mountAllJobTrackModules(
   apiRouter.use('/admin', createAdminRouter({ adminService, rbacService, authenticate }, registry));
   apiRouter.use('/integrations', createIntegrationsRouter({ integrationService, rbacService, authenticate }, registry));
   apiRouter.use('/mentorship', createMentorshipRouter({ mentorshipService, authenticate }, registry));
+  apiRouter.use('/connectors', createConnectorsRouter({ connectorService, authenticate }, registry));
 }
