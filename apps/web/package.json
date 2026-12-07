@@ -1,0 +1,16 @@
+{
+  "name": "@jobtrack/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@jobtrack/shared": "1.0.0",
+    "@jobtrack/sdk": "1.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  }
+}

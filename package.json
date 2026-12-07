@@ -1,0 +1,43 @@
+{
+  "name": "jobtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JobTrack — Full-stack job search, career management, recruiting, and placement preparation platform",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "tsc -b tsconfig.json",
+    "loc": "node scripts/count-loc.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "dev:api": "npm run dev --workspace=@jobtrack/api",
+    "dev:web": "npm run dev --workspace=@jobtrack/web",
+    "dev:worker": "npm run dev --workspace=@jobtrack/worker"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  },
+  "dependencies": {
+    "express": "^5.0.1",
+    "lucide-react": "^0.479.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  }
+}
