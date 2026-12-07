@@ -1,5 +1,3 @@
-import { randomBytes } from 'node:crypto';
-
 export type EntityPrefix =
   | 'usr'
   | 'ses'
@@ -49,7 +47,8 @@ export function generateSortableId(prefix: EntityPrefix, nowMs = Date.now()): st
     value = Math.floor(value / 32);
   }
 
-  const rand = randomBytes(10);
+  const rand = new Uint8Array(10);
+  globalThis.crypto.getRandomValues(rand);
   let randPart = '';
   for (let i = 0; i < 10; i += 1) {
     randPart += CROCKFORD[rand[i]! & 31]!;
