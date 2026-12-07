@@ -1,0 +1,47 @@
+/* Print-ready stylesheet for JobTrack resumes, cover letters, and career reports */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  nav,
+  aside,
+  .jt-sidebar,
+  .jt-topbar,
+  .jt-mobile-bottom-nav,
+  .jt-no-print,
+  button {
+    display: none !important;
+  }
+
+  .jt-printable-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+
+  h1, h2, h3, .jt-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
