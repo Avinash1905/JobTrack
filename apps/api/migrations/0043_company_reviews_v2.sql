@@ -1,7 +1,7 @@
 -- Company Reviews V2: Multi-dimensional company & interview reviews, helpfulness votes,
 -- employer replies, moderation queue, sentiment tags, and Bayesian aggregate views.
 
-CREATE TABLE IF NOT EXISTS company_profiles_v2 (
+CREATE TABLE IF NOT EXISTS company_review_profiles_v2 (
   id TEXT PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
@@ -16,12 +16,12 @@ CREATE TABLE IF NOT EXISTS company_profiles_v2 (
   updated_at TEXT NOT NULL
 );
 
-CREATE INDEX IF NOT EXISTS idx_company_profiles_v2_industry ON company_profiles_v2(industry, size_band);
-CREATE INDEX IF NOT EXISTS idx_company_profiles_v2_name ON company_profiles_v2(name);
+CREATE INDEX IF NOT EXISTS idx_company_review_profiles_v2_industry ON company_review_profiles_v2(industry, size_band);
+CREATE INDEX IF NOT EXISTS idx_company_review_profiles_v2_name ON company_review_profiles_v2(name);
 
 CREATE TABLE IF NOT EXISTS company_reviews_v2 (
   id TEXT PRIMARY KEY,
-  company_id TEXT NOT NULL REFERENCES company_profiles_v2(id) ON DELETE CASCADE,
+  company_id TEXT NOT NULL REFERENCES company_review_profiles_v2(id) ON DELETE CASCADE,
   author_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   review_type TEXT NOT NULL DEFAULT 'employee' CHECK (review_type IN ('employee', 'former_employee', 'intern', 'contractor', 'interview_candidate')),
   employment_status TEXT NOT NULL DEFAULT 'verified_current' CHECK (employment_status IN ('verified_current', 'verified_former', 'unverified', 'candidate')),
@@ -62,7 +62,7 @@ CREATE INDEX IF NOT EXISTS idx_company_reviews_v2_rating ON company_reviews_v2(c
 
 CREATE TABLE IF NOT EXISTS company_interview_reviews_v2 (
   id TEXT PRIMARY KEY,
-  company_id TEXT NOT NULL REFERENCES company_profiles_v2(id) ON DELETE CASCADE,
+  company_id TEXT NOT NULL REFERENCES company_review_profiles_v2(id) ON DELETE CASCADE,
   author_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   role_title TEXT NOT NULL,
   level_band TEXT NOT NULL DEFAULT 'mid' CHECK (level_band IN ('intern', 'entry', 'mid', 'senior', 'staff', 'principal', 'executive')),
@@ -107,7 +107,7 @@ CREATE INDEX IF NOT EXISTS idx_review_flags_v2_status ON company_review_flags_v2
 CREATE TABLE IF NOT EXISTS company_employer_responses_v2 (
   id TEXT PRIMARY KEY,
   review_id TEXT NOT NULL UNIQUE REFERENCES company_reviews_v2(id) ON DELETE CASCADE,
-  company_id TEXT NOT NULL REFERENCES company_profiles_v2(id) ON DELETE CASCADE,
+  company_id TEXT NOT NULL REFERENCES company_review_profiles_v2(id) ON DELETE CASCADE,
   responder_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   responder_title TEXT NOT NULL,
   response_body TEXT NOT NULL,
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS company_employer_responses_v2 (
 
 CREATE TABLE IF NOT EXISTS company_watchlist_v2 (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  company_id TEXT NOT NULL REFERENCES company_profiles_v2(id) ON DELETE CASCADE,
+  company_id TEXT NOT NULL REFERENCES company_review_profiles_v2(id) ON DELETE CASCADE,
   notes TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL,
   PRIMARY KEY (user_id, company_id)
@@ -143,7 +143,7 @@ SELECT
   ROUND(AVG(r.sentiment_score), 3) AS avg_sentiment,
   ROUND(AVG(r.total_comp_usd), 0) AS avg_total_comp_usd,
   MAX(r.created_at) AS latest_review_at
-FROM company_profiles_v2 c
+FROM company_review_profiles_v2 c
 LEFT JOIN company_reviews_v2 r
   ON r.company_id = c.id AND r.moderation_status = 'published'
 GROUP BY c.id;
@@ -158,7 +158,7 @@ SELECT
   ROUND(AVG(ir.process_days), 1) AS avg_process_days,
   ROUND(SUM(CASE WHEN ir.experience_sentiment = 'positive' THEN 1.0 ELSE 0.0 END) * 100.0 / MAX(COUNT(ir.id), 1), 1) AS positive_experience_pct,
   ROUND(SUM(CASE WHEN ir.interview_outcome IN ('offer_accepted', 'offer_declined') THEN 1.0 ELSE 0.0 END) * 100.0 / MAX(COUNT(ir.id), 1), 1) AS offer_rate_pct
-FROM company_profiles_v2 c
+FROM company_review_profiles_v2 c
 LEFT JOIN company_interview_reviews_v2 ir
   ON ir.company_id = c.id AND ir.moderation_status = 'published'
 GROUP BY c.id;

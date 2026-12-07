@@ -58,7 +58,7 @@ export class CompanyReviewsService {
       .replace(/^-+|-+$/g, '') || id;
 
     this.db.run(
-      `INSERT INTO company_profiles_v2 (
+      `INSERT INTO company_review_profiles_v2 (
          id, slug, name, industry, headquarters, size_band, funding_stage,
          remote_policy, website_url, claimed_by_employer, created_at, updated_at
        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
@@ -530,7 +530,7 @@ export class CompanyReviewsService {
   }
 
   private getCompanyOrThrow(companyId: string): CompanyProfileRow {
-    const company = this.db.get<CompanyProfileRow>(`SELECT * FROM company_profiles_v2 WHERE id = ?`, [companyId]);
+    const company = this.db.get<CompanyProfileRow>(`SELECT * FROM company_review_profiles_v2 WHERE id = ?`, [companyId]);
     if (!company) {
       throw new NotFoundError('Company profile', companyId);
     }
