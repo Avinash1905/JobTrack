@@ -1,0 +1,8 @@
+[project]
+name = "jobtrack-matching"
+version = "1.0.0"
+description = "JobTrack NLP resume analysis, BM25 job matching, and salary estimation service"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
