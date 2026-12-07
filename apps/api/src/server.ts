@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { createLogger, loadEnvConfig } from '@jobtrack/shared';
 import { createDatabaseConnection, loadMigrationsFromDir, MigrationRunner } from './db/index.js';
 import { createApiApp } from './http/app.js';
+import { mountAllJobTrackModules } from './modules/mount-all.js';
 
 export function startServer() {
   const config = loadEnvConfig();
@@ -19,7 +20,12 @@ export function startServer() {
     totalApplied: migrationReport.totalApplied,
   });
 
-  const { app } = createApiApp({ config, db, logger });
+  const { app } = createApiApp({
+    config,
+    db,
+    logger,
+    mountModules: (apiRouter, registry) => mountAllJobTrackModules(apiRouter, registry, db, config),
+  });
   const server = app.listen(config.API_PORT, config.API_HOST, () => {
     logger.info('api_server_listening', {
       host: config.API_HOST,

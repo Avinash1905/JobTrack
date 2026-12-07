@@ -8,18 +8,19 @@ Maintainer: Avinash
 - Target Production LOC: 100,000
 - Target Commits: 100
 - Target PRs Created & Merged: 100
-- Current Phase: Phase 8 - Notifications, background worker, subscription billing, admin console, webhooks, SDK, and import/export
+- Current Phase: Phase 9 - Security hardening, performance, CLI, full feature expansion, and testing
 
 ## Completed Milestones
 
-- [x] Phases 1–6: Core Infra, Auth/RBAC/Audit, Jobs/Kanban, Profiles/Resumes, Interviews/Skills/Roadmaps, Company CRM/Recruiter/Placement (PRs #1–#23)
-- [x] Phase 7: Python NLP matching & salary service, TypeScript BM25/ATS matcher, application funnel & career analytics, Frontend SVG dashboards (PRs #24–#26)
+- [x] Phases 1–7: Core Infra through AI Matching & SVG Analytics (PRs #1–#26)
+- [x] Phase 8: Notifications & reminder engine, subscription billing & quotas, admin console, CSV/JSON import-export, HMAC webhooks, typed SDK, background worker, and full full-stack app wiring (PRs #27–#30)
 
 ## PR Ledger
 
 | PR # | Branch | Title | Status |
 |---|---|---|---|
-| 1–23 | Phases 1–6 | Core Infra through Recruiter & Campus Placement | Merged |
-| 24 | `feat/python-nlp-matching-service` | Implement Python NLP Resume Matching, BM25 Ranker, and Salary Analytics Service | Merged |
-| 25 | `feat/matching-and-analytics-api` | Implement AI Resume Matching Engine and Career Funnel Analytics APIs | Merged |
-| 26 | `feat/web-matching-analytics` | Implement Frontend ATS Match Analyzer and SVG Analytics Dashboard | In Progress |
+| 1–26 | Phases 1–7 | Core Platform through AI Matching & Analytics | Merged |
+| 27 | `feat/notifications-billing-schema` | Add Notifications, Billing, Webhooks, and Import Jobs Schema and Repositories | Merged |
+| 28 | `feat/notifications-billing-admin-api` | Implement Notifications, Subscription Billing, and Admin Console APIs | Merged |
+| 29 | `feat/integrations-worker-sdk` | Implement CSV/JSON Import-Export, HMAC Webhooks, Worker Scheduler, and TypeScript SDK | Merged |
+| 30 | `feat/web-phase8-and-full-wiring` | Implement Phase 8 Web Consoles and Wire Full-Stack API & Frontend Router | In Progress |
