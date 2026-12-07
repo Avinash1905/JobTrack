@@ -15,3 +15,5 @@ export function buildHealthSnapshot(): HealthSnapshot {
     timestamp: new Date().toISOString(),
   };
 }
+
+export * from './db/index.js';
