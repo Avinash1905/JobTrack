@@ -1,0 +1,18 @@
+{
+  "name": "@jobtrack/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "jobtrack": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "dependencies": {
+    "@jobtrack/shared": "1.0.0",
+    "@jobtrack/sdk": "1.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "node --test dist/**/*.test.js"
+  }
+}
